@@ -141,3 +141,13 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Tests 
+.test.mjs 
+.test.js
+.test.ts
+
+# Vercel 
+.vercel
+
+app/api/analyze/route.js.bak

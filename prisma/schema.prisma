@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  settings      UserSettings?
+  projects      Project[]
+  messages      AIMessage[]
+  conversations Conversation[]
+}
+
+model Conversation {
+  id        String   @id @default(cuid())
+  title     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId   String
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AIMessage[]
+
+  @@index([userId])
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+
+  archivedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  findings Finding[]
+  files    ProjectFile[]
+
+  @@index([ownerId])
+}
+
+model ProjectFile {
+  id String @id @default(cuid())
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  path     String
+  filename String
+  language String @default("Unknown")
+  content  String
+  size     Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([projectId, path])
+  @@index([projectId])
+  @@index([projectId, language])
+}
+
+model UserSettings {
+  id String @id @default(cuid())
+
+  theme            String  @default("dark")
+  compactMode      Boolean @default(false)
+  animations       Boolean @default(true)
+  responseStyle    String  @default("balanced")
+  securityMode     Boolean @default(true)
+  workspaceContext Boolean @default(true)
+  codeExamples     Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Finding {
+  id          String @id @default(cuid())
+  title       String
+  description String
+
+  category String @default("SECURITY")
+  severity String
+  status   String @default("OPEN")
+
+  confidence     Int      @default(50)
+  evidence       String?
+  recommendation String?
+  impact         String?
+
+  filename String?
+  language String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  duplicateOfId String?
+  duplicateOf   Finding?  @relation("FindingDuplicates", fields: [duplicateOfId], references: [id], onDelete: SetNull)
+  duplicates     Finding[] @relation("FindingDuplicates")
+
+  fixExplanation String?
+  originalCode   String?
+  patchedCode   String?
+  fixStatus      String    @default("NOT_STARTED")
+  verifiedAt     DateTime?
+
+  @@index([projectId])
+  @@index([projectId, duplicateOfId])
+}
+
+model AIMessage {
+  id               String   @id @default(cuid())
+  role             String
+  content          String
+  contextSnapshot  Json?
+  createdAt        DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([conversationId])
+  @@index([createdAt])
+}
