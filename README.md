@@ -22,7 +22,7 @@ Rather than presenting findings as isolated alerts, Scout helps users explore th
 
 > **Project:** Grey Hat Scout  
 > **Team:** GreyHatz  
-> **Led By:** Varun Sharma 
+> **Led By:** Varun Sharma</br> 
 > **Version:** 1.0  
 > **Live application:** [grey-hat-scout.vercel.app](https://grey-hat-scout.vercel.app/)
 
@@ -225,11 +225,11 @@ The `docs/` directory contains the project's supporting submission materials.
 |---|---|---|
 | AI Usage & Development Report | Documents the development process and AI-assisted workflow | [`VISIT`](/docs/Grey_Hat_Scout_AI_Usage_Development_Report.pdf)    
 | Pitch Deck | Presents the product, features, and project concept | [`VISIT`](/docs/Grey_Hat_Scout_Pitch_Deck.pdf)
-| Demo Video | Walkthrough of the Grey Hat Scout application | [`VISIT`](/docs/grey_hat_scout_demo_vid.mp4)  
+| Demo Video | Walkthrough of the Grey Hat Scout application | [`VISIT`](https://youtu.be/waMJ4emwFX8)  
 | QR Code | Quick access to the live application | [`VISIT`](/docs/grey_hat_scout_qrcode.png)
 
 See the files in [`docs/`](docs/) for the available materials.<br/>
-Demo video is also available on [Youtube](https://youtu.be/waMJ4emwFX8).
+Demo video is available on [Youtube](https://youtu.be/waMJ4emwFX8).
 
 ### Try the live application
 
